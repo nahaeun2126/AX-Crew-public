@@ -53,7 +53,16 @@
     border-radius: 999px;
   }
   h1 { font-size: 22px; margin: 10px 0 4px; color: var(--accent); }
-  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .date {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .date-label { color: var(--muted); font-weight: 400; margin-right: 6px; }
 
   form.add {
     display: flex;
@@ -169,7 +178,7 @@
     transition: width .2s;
   }
   .status { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-  .status.all { color: var(--done); font-weight: 700; }
+  .status.all { color: var(--done); font-weight: 700; font-size: 18px; }
   .reset {
     margin-top: 14px;
     padding: 8px 14px;
@@ -186,9 +195,9 @@
 <body>
 <main>
   <header>
+    <p class="date"><span class="date-label">오늘 날짜</span> <span id="date"></span></p>
     <span class="site">A현장</span>
     <h1>작업 전 안전점검 (TBM) 체크리스트</h1>
-    <p class="date" id="date"></p>
   </header>
 
   <form class="add" id="addForm">
@@ -291,9 +300,9 @@
     document.getElementById('bar').style.width = pct + '%';
 
     const status = document.getElementById('status');
-    const all = total > 0 && done === total;
+    const all = pct === 100;
     status.textContent = all
-      ? '모든 항목 점검 완료. 작업을 시작할 수 있습니다.'
+      ? '오늘 점검 완료'
       : total ? '남은 항목 ' + (total - done) + '개' : '';
     status.classList.toggle('all', all);
   }
