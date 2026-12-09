@@ -122,6 +122,7 @@
   .item.checked { background: var(--done-bg); border-color: var(--done); }
   .item.checked .text { color: var(--muted); text-decoration: line-through; }
   .item.checked .badge { visibility: visible; }
+  .item.checked label, .item.checked input[type="checkbox"] { cursor: default; }
   .del {
     flex-shrink: 0;
     width: 32px;
@@ -252,8 +253,10 @@
       const box = document.createElement('input');
       box.type = 'checkbox';
       box.checked = item.done;
+      box.disabled = item.done; // 한 번 체크하면 해제 불가
       box.addEventListener('change', () => {
-        item.done = box.checked;
+        if (!box.checked) return;
+        item.done = true;
         save();
         render();
       });
@@ -284,7 +287,7 @@
 
     const total = items.length;
     const done = items.filter(x => x.done).length;
-    const pct = total ? Math.round(done / total * 100) : 0;
+    const pct = Math.round(done / total * 100) || 0;
     document.getElementById('done').textContent = done;
     document.getElementById('total').textContent = total;
     document.getElementById('pct').textContent = pct + '%';
